@@ -1,0 +1,101 @@
+/* =========================================================
+   LevIna — animations.css
+========================================================= */
+
+@keyframes kenburns{
+  0%{ transform: scale(1.08) translate(0,0); }
+  100%{ transform: scale(1.18) translate(-1.5%, -1%); }
+}
+
+@keyframes scrollLine{
+  0%{ top:-100%; }
+  60%{ top:100%; }
+  100%{ top:100%; }
+}
+
+@keyframes marquee{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+
+@keyframes fadeInUp{
+  from{ opacity:0; transform: translateY(36px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+@keyframes fadeInLeft{
+  from{ opacity:0; transform: translateX(-40px); }
+  to{ opacity:1; transform: translateX(0); }
+}
+@keyframes fadeInRight{
+  from{ opacity:0; transform: translateX(40px); }
+  to{ opacity:1; transform: translateX(0); }
+}
+
+/* Scroll reveal base states — activated via .in-view added by script.js */
+.reveal-up{ opacity:0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal-left{ opacity:0; transform: translateX(-44px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal-right{ opacity:0; transform: translateX(44px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+
+.reveal-up.in-view, .reveal-left.in-view, .reveal-right.in-view{ opacity:1; transform: translate(0,0); }
+
+/* stagger children within a revealed grid */
+.cat-grid .cat-card.in-view:nth-child(1){ transition-delay: .0s; }
+.cat-grid .cat-card.in-view:nth-child(2){ transition-delay: .1s; }
+.cat-grid .cat-card.in-view:nth-child(3){ transition-delay: .2s; }
+.cat-grid .cat-card.in-view:nth-child(4){ transition-delay: .3s; }
+
+.adv-grid .adv-card.in-view:nth-child(1){ transition-delay: .0s; }
+.adv-grid .adv-card.in-view:nth-child(2){ transition-delay: .1s; }
+.adv-grid .adv-card.in-view:nth-child(3){ transition-delay: .2s; }
+.adv-grid .adv-card.in-view:nth-child(4){ transition-delay: .3s; }
+
+/* Ripple effect for buttons */
+.btn, .product-add{ position:relative; overflow:hidden; }
+.ripple{
+  position:absolute; border-radius:50%; transform: scale(0);
+  background: rgba(255,255,255,0.55); animation: rippleAnim .6s ease-out;
+  pointer-events:none;
+}
+@keyframes rippleAnim{
+  to{ transform: scale(3); opacity:0; }
+}
+
+/* Favorite heart pop */
+@keyframes heartPop{
+  0%{ transform: scale(1); }
+  40%{ transform: scale(1.35); }
+  100%{ transform: scale(1); }
+}
+.product-fav.pop i{ animation: heartPop .4s ease; }
+
+/* Badge bump when count changes */
+@keyframes bump{
+  0%{ transform: scale(1); }
+  50%{ transform: scale(1.4); }
+  100%{ transform: scale(1); }
+}
+.badge.bump{ animation: bump .35s ease; }
+
+/* Logo subtle breathing */
+@keyframes logoGlow{
+  0%,100%{ text-shadow: 0 0 0 rgba(245,138,42,0); }
+  50%{ text-shadow: 0 0 18px rgba(245,138,42,0.35); }
+}
+.logo span{ animation: logoGlow 5s ease-in-out infinite; }
+
+/* Preloader fabric-thread spinner (used via ::after on preloader-mark) */
+.preloader-mark::after{
+  content:''; display:block; width:60px; height:2px; margin: 14px auto 0;
+  background-image: repeating-linear-gradient(90deg, var(--c-primary) 0 8px, transparent 8px 16px);
+  animation: stitchMove 1s linear infinite;
+}
+@keyframes stitchMove{
+  from{ background-position: 0 0; }
+  to{ background-position: 16px 0; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .hero-bg{ animation:none; transform:scale(1); }
+}

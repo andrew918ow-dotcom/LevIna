@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevIna — Мирної ночі вашому дому</title>
+  <meta name="description" content="LevIna — українське виробництво постільної білизни, кухонного текстилю та домашніх аксесуарів з натуральних тканин.">
+  <meta property="og:title" content="LevIna — Мирної ночі вашому дому">
+  <meta property="og:description" content="Власне виробництво постільної білизни та домашнього текстилю з натуральних тканин.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ЗАПЛАТКА ДЛЯ ХОВЕРА: Перекриває проміжок між посиланням і меню, щоб воно не зникало -->
+  <style>
+    .main-nav ul li.has-mega {
+      position: relative;
+    }
+    .mega-menu {
+      margin-top: 0 !important; /* Прибирає відступи, що створювали дірку */
+    }
+    /* Створюємо невидиму зону над меню для утримання мишки */
+    .mega-menu::before {
+      content: '';
+      position: absolute;
+      top: -25px;
+      left: 0;
+      width: 100%;
+      height: 25px;
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo">LevIna</div>
+    <div class="preloader-line"><span></span></div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">Товар додано до кошика</div>
+
+<!-- ===== TO TOP ===== -->
+<button class="to-top" id="toTopBtn" aria-label="Нагору">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="siteHeader">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="tel:+380991234567" class="topbar-link">
+        <i class="fa-solid fa-phone"></i> +38 (067) 339-97-92
+      </a>
+      <span class="topbar-slogan">☀️🌙 Мирної ночі вашому дому</span>
+      <span class="topbar-link">
+        <i class="fa-solid fa-truck"></i> Доставка по всій Україні
+      </span>
+    </div>
+  </div>
+
+  <div class="navbar" id="navbar">
+    <div class="container navbar-inner">
+
+      <button class="burger" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="index.html" class="logo">Lev<span>Ina</span></a>
+
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li class="has-mega">
+            <a href="catalog.html" class="nav-link">
+              Каталог <i class="fa-solid fa-chevron-down nav-arrow"></i>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-col">
+                <p class="mega-title">Постільна білизна</p>
+                <a href="bedding.html">Односпальна</a>
+                <a href="bedding.html">Полуторна</a>
+                <a href="bedding.html">Двоспальна</a>
+                <a href="bedding.html">Євро</a>
+                <a href="bedding.html">Сімейна</a>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">За тканиною</p>
+                <a href="catalog.html">Сатин</a>
+                <a href="catalog.html">Бязь</a>
+                <a href="catalog.html">Фланель</a>
+                <a href="catalog.html">Льон</a>
+                <a href="catalog.html">Муслін</a>
+              </div>
+              <div class="mega-col">
+                <p class="mega-title">Категорії</p>
+                <a href="kitchen.html">Кухня</a>
+                <a href="kids.html">Дитяча</a>
+                <a href="accessories.html">Аксесуари</a>
+              </div>
+              <div class="mega-cta">
+                <i class="fa-solid fa-scissors"></i>
+                <p>Пошиття на замовлення</p>
+                <a href="contacts.html" class="btn btn-primary btn-sm">Замовити</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="bedding.html" class="nav-link">Постільна білизна</a></li>
+          <li><a href="kitchen.html" class="nav-link">Кухня</a></li>
+          <li><a href="about.html" class="nav-link">Про нас</a></li>
+          <li><a href="blog.html" class="nav-link">Блог</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Пошук">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="compare.html" class="icon-btn" aria-label="Порівняння">
+          <i class="fa-solid fa-code-compare"></i>
+        </a>
+        <button class="icon-btn" id="favToggleBtn" aria-label="Обране">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartToggleBtn" aria-label="Кошик">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="search-panel" id="searchPanel">
+      <div class="container search-panel-inner">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Що шукаємо? Наприклад, «сатин двоспальний»…" autocomplete="off">
+        <button id="searchClose" aria-label="Закрити">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="catalog.html"><i class="fa-solid fa-th-large"></i> Каталог</a>
+    <a href="bedding.html"><i class="fa-solid fa-bed"></i> Постільна білизна</a>
+    <a href="kitchen.html"><i class="fa-solid fa-kitchen-set"></i> Кухня</a>
+    <a href="kids.html"><i class="fa-solid fa-cloud"></i> Дитяча</a>
+    <a href="accessories.html"><i class="fa-solid fa-spa"></i> Аксесуари</a>
+    <a href="about.html"><i class="fa-solid fa-heart"></i> Про нас</a>
+    <a href="blog.html"><i class="fa-solid fa-newspaper"></i> Блог</a>
+    <a href="contacts.html"><i class="fa-solid fa-phone"></i> Контакти</a>
+  </div>
+
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--1" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
+
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="eyebrow">✦ Власне виробництво · Україна</span>
+      <h1 class="hero-title">
+        Мирної ночі<br><em>вашому дому</em>
+      </h1>
+      <p class="hero-text">
+        Постільна білизна, кухонний текстиль та домашні аксесуари з натуральних тканин — пошиті дбайливо у власній майстерні.
+      </p>
+      <div class="hero-actions">
+        <a href="catalog.html" class="btn btn-primary">
+          <i class="fa-solid fa-bag-shopping"></i> Переглянути каталог
+        </a>
+        <a href="contacts.html" class="btn btn-ghost-white">Замовити пошиття</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong class="count-up" data-target="500">0</strong><sup>+</sup>
+          <span>Товарів</span>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <strong class="count-up" data-target="2000">0</strong><sup>+</sup>
+          <span>Клієнтів</span>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <strong class="count-up" data-target="8">0</strong><sup> р.</sup>
+          <span>Досвіду</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card hero-card--1">
+        <i class="fa-solid fa-bed"></i>
+        <span>Сатин Євро</span>
+        <b>1 450 ₴</b>
+      </div>
+      <div class="hero-card hero-card--2">
+        <i class="fa-solid fa-leaf"></i>
+        <span>Льон</span>
+        <b>1 690 ₴</b>
+      </div>
+      <div class="hero-card hero-card--3">
+        <i class="fa-solid fa-cloud"></i>
+        <span>Муслін дитячий</span>
+        <b>890 ₴</b>
+      </div>
+      <div class="hero-badge">
+        <i class="fa-solid fa-award"></i>
+        <span>Власне<br>виробництво</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span class="scroll-line"></span>
+    <span class="scroll-text">Гортайте</span>
+  </div>
+</section>
+
+<!-- ===== STRIP ===== -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Власне виробництво</span><span class="strip-dot">✦</span>
+    <span>100% натуральні тканини</span><span class="strip-dot">✦</span>
+    <span>Пошиття на замовлення</span><span class="strip-dot">✦</span>
+    <span>Доставка Новою поштою</span><span class="strip-dot">✦</span>
+    <span>Сертифіковані матеріали</span><span class="strip-dot">✦</span>
+    <span>Власне виробництво</span><span class="strip-dot">✦</span>
+    <span>100% натуральні тканини</span><span class="strip-dot">✦</span>
+    <span>Пошиття на замовлення</span><span class="strip-dot">✦</span>
+    <span>Доставка Новою поштою</span><span class="strip-dot">✦</span>
+    <span>Сертифіковані матеріали</span><span class="strip-dot">✦</span>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Каталог</span>
+      <h2>Оберіть свій затишок</h2>
+    </div>
+    <div class="cat-grid">
+      <a href="bedding.html" class="cat-card">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-body">
+          <div class="cat-icon"><i class="fa-solid fa-bed"></i></div>
+          <div class="cat-info">
+            <h3>Постільна білизна</h3>
+            <p>Сатин, бязь, фланель, льон</p>
+            <span class="cat-link">Переглянути <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      <a href="kitchen.html" class="cat-card">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-body">
+          <div class="cat-icon"><i class="fa-solid fa-kitchen-set"></i></div>
+          <div class="cat-info">
+            <h3>Кухня</h3>
+            <p>Рушники, скатертини, фартухи</p>
+            <span class="cat-link">Переглянути <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      <a href="kids.html" class="cat-card">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-body">
+          <div class="cat-icon"><i class="fa-solid fa-cloud"></i></div>
+          <div class="cat-info">
+            <h3>Дитяча</h3>
+            <p>М'яко, безпечно, яскраво</p>
+            <span class="cat-link">Переглянути <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+      <a href="accessories.html" class="cat-card">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-body">
+          <div class="cat-icon"><i class="fa-solid fa-spa"></i></div>
+          <div class="cat-info">
+            <h3>Аксесуари</h3>
+            <p>Лаванда, хміль, трави</p>
+            <span class="cat-link">Переглянути <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider" aria-hidden="true"></div>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section products-section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <span class="eyebrow">Хіти продажів</span>
+        <h2>Улюблені покупцями</h2>
+      </div>
+      <a href="catalog.html" class="link-arrow">
+        Весь каталог <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-filter="all">Усі</button>
+      <button class="tab" data-filter="bestseller"><i class="fa-solid fa-fire"></i> Хіти</button>
+      <button class="tab" data-filter="new"><i class="fa-solid fa-star"></i> Новинки</button>
+      <button class="tab" data-filter="sale"><i class="fa-solid fa-tag"></i> Акції</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section class="section adv-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Чому LevIna</span>
+      <h2>Наші переваги</h2>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon"><i class="fa-solid fa-scissors"></i></div>
+        <h3>Власне виробництво</h3>
+        <p>Від розкрою тканини до фінального стібка — всередині однієї майстерні.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Натуральні тканини</h3>
+        <p>Сатин, бязь, фланель, льон і муслін — лише перевірені матеріали.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3>Швидка доставка</h3>
+        <p>Відправляємо протягом 1–2 днів Новою поштою по всій Україні.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Гарантія якості</h3>
+        <p>Кожен виріб проходить ручну перевірку перед відправкою.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider" aria-hidden="true"></div>
+
+<!-- ===== FABRICS ===== -->
+<section class="section fabrics-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Матеріали</span>
+      <h2>Тканини, які ми любимо</h2>
+      <p class="section-sub">Кожна тканина обирається за відчуттям, довговічністю та тим, як вона «дихає» вночі.</p>
+    </div>
+    <div class="fabric-row">
+      <div class="fabric-card">
+        <div class="fabric-swatch swatch-satin"></div>
+        <h4>Сатин</h4>
+        <p>Шовковистий, щільний, довговічний.</p>
+        <a href="catalog.html" class="fabric-link">Обрати →</a>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch swatch-cotton"></div>
+        <h4>Варена бавовна</h4>
+        <p>М'яка фактура без прасування.</p>
+        <a href="catalog.html" class="fabric-link">Обрати →</a>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch swatch-flannel"></div>
+        <h4>Фланель</h4>
+        <p>Теплий начіс для холодних ночей.</p>
+        <a href="catalog.html" class="fabric-link">Обрати →</a>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch swatch-linen"></div>
+        <h4>Льон</h4>
+        <p>Дихаючий, прохолодний, натуральний.</p>
+        <a href="catalog.html" class="fabric-link">Обрати →</a>
+      </div>
+      <div class="fabric-card">
+        <div class="fabric-swatch swatch-muslin"></div>
+        <h4>Муслін</h4>
+        <p>Легкий та ніжний — ідеал для дітей.</p>
+        <a href="catalog.html" class="fabric-link">Обрати →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTION ===== -->
+<section class="section production-section">
+  <div class="container production-grid">
+    <div class="production-visual">
+      <div class="prod-step">
+        <div class="prod-num">01</div>
+        <div class="prod-text">
+          <strong>Розкрій тканини</strong>
+          <span>Точний розкрій за фірмовими лекалами</span>
+        </div>
+      </div>
+      <div class="prod-step">
+        <div class="prod-num">02</div>
+        <div class="prod-text">
+          <strong>Пошиття</strong>
+          <span>Сучасне обладнання + досвідчені майстри</span>
+        </div>
+      </div>
+      <div class="prod-step">
+        <div class="prod-num">03</div>
+        <div class="prod-text">
+          <strong>Контроль якості</strong>
+          <span>Ручна перевірка кожного шва перед відправкою</span>
+        </div>
+      </div>
+      <div class="prod-step">
+        <div class="prod-num">04</div>
+        <div class="prod-text">
+          <strong>Упакування та відправка</strong>
+          <span>Швидка підготовка до Нової Пошти</span>
+        </div>
+      </div>
+    </div>
+    <div class="production-text">
+      <span class="eyebrow">Як ми шиємо</span>
+      <h2>Від рулону тканини до вашого ліжка</h2>
+      <p>
+        Кожне замовлення проходить повний шлях у межах нашої родинної майстерні. Ми контролюємо кожен процес, уникаючи сторонніх посередників, тому пропонуємо бездоганну європейську якість для українського дому.
+      </p>
+      <ul class="check-list">
+        <li><i class="fa-solid fa-check"></i> Подвійний контроль геометрії виробів</li>
+        <li><i class="fa-solid fa-check"></i> Натуральні гіпоалергенні матеріали</li>
+        <li><i class="fa-solid fa-check"></i> Можливість корекції розмірів простирадла чи підковдри</li>
+        <li><i class="fa-solid fa-check"></i> Естетичне екологічне пакування</li>
+      </ul>
+      <a href="about.html" class="btn btn-primary"><i class="fa-solid fa-heart"></i> Наша філософія</a>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider" aria-hidden="true"></div>
+
+<!-- ===== GALLERY ===== -->
+<section class="section gallery-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Атмосфера</span>
+      <h2>LevIna у вашому домі</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-tile g-tone-1"><i class="fa-solid fa-moon"></i><span>Ніч</span></div>
+      <div class="gallery-tile g-tone-2"><i class="fa-solid fa-bed"></i><span>Спальня</span></div>
+      <div class="gallery-tile g-tone-3"><i class="fa-solid fa-mug-hot"></i><span>Ранок</span></div>
+      <div class="gallery-tile g-tone-4"><i class="fa-solid fa-cloud"></i><span>Затишок</span></div>
+      <div class="gallery-tile g-tone-5"><i class="fa-solid fa-seedling"></i><span>Еко</span></div>
+      <div class="gallery-tile g-tone-6"><i class="fa-solid fa-kitchen-set"></i><span>Кухня</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section reviews-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Відгуки</span>
+      <h2>Що кажуть покупці</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">О</div>
+          <div>
+            <strong>Оксана К.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <time>12 червня 2026</time>
+        </div>
+        <p>Тканина неймовірно приємна на дотик, а шви дуже акуратні. Замовляю вже втретє!</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">І</div>
+          <div>
+            <strong>Ірина П.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <time>3 травня 2026</time>
+        </div>
+        <p>Доставили за один день, комплект виглядає навіть краще, ніж на фотографіях.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">М</div>
+          <div>
+            <strong>Марина В.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <time>27 квітня 2026</time>
+        </div>
+        <p>Взяла фланель для дитини — дуже м'якенька, добре зігріває та не кошлатиться.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">Н</div>
+          <div>
+            <strong>Наталія С.</strong>
+            <div class="stars">★★★★★</div>
+          </div>
+          <time>15 квітня 2026</time>
+        </div>
+        <p>Сатин ідеально тримає форму та колір після десятого прання. Рекомендую!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="section partners-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Нам довіряють</span>
+      <h2>Наші партнери</h2>
+    </div>
+    <div class="partners-row">
+      <div class="partner-logo">Rozetka</div>
+      <div class="partner-logo">Prom.ua</div>
+      <div class="partner-logo">Нова Пошта</div>
+      <div class="partner-logo">EpicentrK</div>
+      <div class="partner-logo">OLX</div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider" aria-hidden="true"></div>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="section insta-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">@levina.home</span>
+      <h2>Слідкуйте в Instagram</h2>
+    </div>
+    <div class="insta-grid">
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="insta-tile"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-head" style="margin: 0 auto 56px; text-align: center;">
+      <span class="eyebrow">Запитання</span>
+      <h2>Часті питання</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-question">Чи можна замовити індивідуальні розміри? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Так, ми шиємо комплекти за вашими індивідуальними замірами ліжка, підковдри та подушок. Просто зв'яжіться з нами через розділ контактів.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Які терміни відправки замовлення? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Готові вироби відправляються протягом 1–2 робочих днів. Пошиття за індивідуальними параметрами зазвичай займає від 3 до 5 днів.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Як правильно доглядати за тканинами? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">
+          <p>Ми рекомендуємо делікатне прання при температурі не вище 30-40°C без використання агресивних відбілювачів. Прасувати краще злегка вологими.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA / NEWSLETTER ===== -->
+<div class="container" style="padding-bottom: 80px;">
+  <section class="cta-section">
+    <h2>Отримуйте знижки та новини</h2>
+    <p>Підпишіться на нашу розсилку та отримайте купон -10% на перше замовлення</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Дякуємо за підписку!');">
+      <input type="email" placeholder="Ваш e-mail адресу..." required>
+      <button type="submit" class="btn">Підписатися</button>
+    </form>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">Lev<span>Ina</span></div>
+      <p style="color: rgba(255,255,255,0.5); margin-bottom: 20px;">Українське сімейне виробництво текстилю для вашої спальні та дому. Даруємо комфорт кожної ночі.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Каталог</h4>
+      <ul>
+        <li><a href="bedding.html">Постільна білизна</a></li>
+        <li><a href="kitchen.html">Для кухні</a></li>
+        <li><a href="kids.html">Дитячий текстиль</a></li>
+        <li><a href="accessories.html">Аксесуари</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Компанія</h4>
+      <ul>
+        <li><a href="about.html">Про нас</a></li>
+        <li><a href="blog.html">Блог / Статті</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <ul>
+        <li><i class="fa-solid fa-phone" style="color: var(--c-primary);"></i> +380 99 123 4567</li>
+        <li><i class="fa-solid fa-envelope" style="color: var(--c-primary);"></i> info@levina.com</li>
+        <li><i class="fa-solid fa-location-dot" style="color: var(--c-primary);"></i> Україна</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Всі права захищено. LevIna Home Textile.</p>
+    <p>Розроблено з любов'ю в Україні 🇺🇦</p>
+  </div>
+</footer>
+
+<!-- ===== FUNCTIONAL JAVASCRIPT ===== -->
+<script>
+  // 1. Preloader Hide Flow
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      preloader.classList.add('hidden');
+    }
+    initCounter();
+    renderProducts('all');
+  });
+
+  // 2. Sticky Header Scroll Effect
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('siteHeader');
+    const toTop = document.getElementById('toTopBtn');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    if (window.scrollY > 400) {
+      toTop.classList.add('visible');
+    } else {
+      toTop.classList.remove('visible');
+    }
+  });
+
+  // Back to top click
+  document.getElementById('toTopBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 3. Mobile Navigation Menu Toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  burgerBtn.addEventListener('click', () => {
+    burgerBtn.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+  });
+
+  // 4. Search Overlay Toggle Panel
+  const searchToggle = document.getElementById('searchToggle');
+  const searchClose = document.getElementById('searchClose');
+  const searchPanel = document.getElementById('searchPanel');
+  searchToggle.addEventListener('click', () => searchPanel.classList.add('open'));
+  searchClose.addEventListener('click', () => searchPanel.classList.remove('open'));
+
+  // 5. Stat Counter Up Engine
+  function initCounter() {
+    const counters = document.querySelectorAll('.count-up');
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const speed = target / 50;
+      const updateCount = () => {
+        const value = +counter.innerText;
+        if (value < target) {
+          counter.innerText = Math.ceil(value + speed);
+          setTimeout(updateCount, 25);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  }
+
+  // 6. Dynamic Catalog System Generation & Filter Interaction Tabs
+  const mockProducts = [
+    { id: 1, title: 'Комплект Сатин Євро', category: 'bestseller', price: '1 450 ₴', img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=400&q=80', text: 'Ніжний шовковистий комплект преміум класу.' },
+    { id: 2, title: 'Комплект Лляний Органік', category: 'new', price: '1 690 ₴', img: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e6?auto=format&fit=crop&w=400&q=80', text: '100% натуральний льон з ефектом дихання.' },
+    { id: 3, title: 'Комплект Фланель Тепло', category: 'sale', price: '1 190 ₴', img: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=400&q=80', text: 'М\'який теплий начіс для зимових вечорів.' },
+    { id: 4, title: 'Муслін Дитячий Хмаринка', category: 'new', price: '890 ₴', img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=400&q=80', text: 'Найніжніша структура для малюків.' }
+  ];
+
+  //[cite: 9]
+  function renderProducts(filter) {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    const filtered = filter === 'all' ? mockProducts : mockProducts.filter(p => p.category === filter);
+    
+    filtered.forEach(p => {
+      grid.innerHTML += `
+        <div class="product-card">
+          <div class="product-image">
+            <span class="product-badge">${p.category.toUpperCase()}</span>
+            <img src="${p.img}" alt="${p.title}">
+          </div>
+          <div class="product-info">
+            <h3>${p.title}</h3>
+            <p>${p.text}</p>
+            <div class="product-price">${p.price}</div>
+            <div class="product-buttons">
+              <button class="btn btn-primary btn-sm add-cart-action"><i class="fa-solid fa-cart-shopping"></i> В кошик</button>
+              <button class="btn btn-outline fav-action"><i class="fa-regular fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    attachProductEvents();
+  }
+
+  // Tab dynamic switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      renderProducts(e.currentTarget.getAttribute('data-filter'));
+    });
+  });
+
+  // Interactivity Actions
+  let cartCount = 0;
+  let favCount = 0;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function attachProductEvents() {
+    document.querySelectorAll('.add-cart-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        document.getElementById('cartCount').innerText = cartCount;
+        showToast('Товар успішно додано до вашого кошика! 🛒');
+      });
+    });
+
+    document.querySelectorAll('.fav-action').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        favCount++;
+        document.getElementById('favCount').innerText = favCount;
+        const icon = e.currentTarget.querySelector('i');
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+        showToast('Додано до списку обраного! ❤️');
+      });
+    });
+  }
+
+  // 7. Interactive Accordions FAQ System
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', (e) => {
+      const parent = e.currentTarget.parentElement;
+      parent.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
